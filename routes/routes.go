@@ -1,12 +1,25 @@
 package routes
 
-import "github.com/gin-gonic/gin"
+import (
+	"example.com/restapi/middlewares"
+	"github.com/gin-gonic/gin"
+)
 
 func RegisterRoutes(server *gin.Engine){
+	//events
 	server.GET("/events", getEvents)
 	server.GET("/events/:id", getEvent)
-	server.POST("/events", createEvent)
-	server.PUT("/events/:id", updateEvent)
-	server.DELETE("/events/:id", deleteEvent)
-	server.POST("/signup")
+
+	authenticated := server.Group("/")
+	authenticated.Use(middlewares.Authenticate)//2nd way to execute middleware
+	server.POST("/events", middlewares.Authenticate, createEvent)//1st var to execute middleware
+	authenticated.POST("/events/:id", updateEvent)
+	authenticated.DELETE("/events/:id", deleteEvent)
+
+	//users
+	server.POST("/signup", signup)
+	server.POST("/login", login)
+	server.POST("/events/:id/register", )
+	server.DELETE("/events/:id/register", )
+
 }

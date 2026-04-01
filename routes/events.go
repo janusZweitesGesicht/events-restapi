@@ -21,16 +21,18 @@ func getEvents(context *gin.Context) {
 }
 
 func createEvent(context *gin.Context) {
+
+	
+	userId := context.GetInt64("userId")
 	var event models.Event
 	err := context.ShouldBindJSON(&event)
 
 	if err != nil {
-		context.JSON(http.StatusBadRequest, gin.H{"message": "could not pass request", "error": err})
+		context.JSON(http.StatusBadRequest, gin.H{"message": "could not pass request", "error": err.Error()})
 		return
 	}
 
-	event.ID = 1
-	event.UserId = 1
+	event.UserId = userId
 
 	err = event.Save()
 	if err != nil {

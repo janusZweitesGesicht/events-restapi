@@ -1,5 +1,6 @@
 POST http://localhost:8080/events
 content-type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3Q4OEBleGFtcGxlLmNvbSIsImV4cCI6MTc3NTA4MjczMywidXNlcklkIjowfQ.TY1fNPrVLriiOwTzOL_na7Pl87_S-ayXmIjIaEdy25w
 
 {
    "name": "Test Event",
